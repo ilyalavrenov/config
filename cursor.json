@@ -1,7 +1,6 @@
 {
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.formatOnType": true,
     "editor.codeActionsOnSave": {
       "source.organizeImports.ruff": "explicit"
     }
@@ -19,12 +18,9 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "claudeCode.allowDangerouslySkipPermissions": true,
-  "claudeCode.preferredLocation": "panel",
-  "claudeCode.selectedModel": "opus[1m]",
   "docker.extension.enableComposeLanguageServer": false,
   "editor.formatOnSave": true,
   "files.insertFinalNewline": true,
-  "github.copilot.nextEditSuggestions.enabled": true,
   "go.toolsManagement.autoUpdate": true,
   "javascript.format.semicolons": "insert",
   "redhat.telemetry.enabled": false,

@@ -131,7 +131,6 @@ setup_symlinks() {
     ".gitignore:.gitignore"
     ".p10k.zsh:.p10k.zsh"
     ".zshrc:.zshrc"
-    "cursor.json:Library/Application Support/Cursor/User/settings.json"
     "cursor.keybindings.json:Library/Application Support/Cursor/User/keybindings.json"
     "ghosttyconfig:Library/Application Support/com.mitchellh.ghostty/config"
     "mise.toml:.config/mise/config.toml"
@@ -223,6 +222,17 @@ setup_ssh() {
   git config --global tag.gpgsign true
 }
 
+setup_cursor_settings() {
+  log "setup: cursor settings"
+  local live="$HOME/Library/Application Support/Cursor/User/settings.json"
+  mkdir -p "$(dirname "$live")"
+  if [ -L "$live" ]; then
+    cp -L "$live" "$live.tmp" && mv "$live.tmp" "$live"
+  fi
+  [ -f "$live" ] || echo '{}' > "$live"
+  jq -s '.[0] * .[1]' "$live" cursor.json > "$live.tmp" && mv "$live.tmp" "$live"
+}
+
 setup_cursor_extensions() {
   if command -v cursor >/dev/null && [ -f cursor.ext ]; then
     log "setup: cursor extensions"
@@ -264,6 +274,7 @@ main() {
   setup_fonts
   setup_git
   setup_ssh
+  setup_cursor_settings
   setup_cursor_extensions
   setup_shell
 
