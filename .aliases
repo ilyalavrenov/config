@@ -112,27 +112,29 @@ eks_build_kubeconfigs() {
     done
 }
 
-COL_UL="$(tput smul)"
-COL_BLUE="$(tput setaf 4)"
 COL_REST="$(tput sgr0)"
 COL_PURP="$(tput setaf 99)"
 __fzf_k8s_list__() {
-    kubectl config view -o jsonpath="{range .contexts[*]}{.name}{'\t'}$COL_UL$COL_PURP{.context.cluster}$COL_REST / {.context.namespace}{'\n'}{end}" |
+    kubectl config view -o jsonpath="{range .contexts[*]}{.name}{'\t'}{.context.namespace}{'\n'}{end}" |
         sort -r |
+        awk -F'\t' -v c="$COL_PURP" -v r="$COL_REST" '{ print $1 "\t" ($2 == "" ? "" : c $2 r) }' |
         fzf --history="$HOME/.fzf_history_k8s_list" \
-            --with-nth=2,3 \
              --delimiter '\t' \
              --bind "enter:execute(kubectl config use-context {1})+abort" \
              --bind "tab:preview(kubectl --context={1} get pods -o wide)" \
              --preview-window "hidden:up:70%" \
-             --header "${COL_BLUE}RET${COL_REST} Select kubectl context ${COL_BLUE}TAB${COL_REST} Preview pods" \
+             --header '[tab] preview pods · [enter] switch context · [esc] abort' \
              --ansi | head -1
-    if type _kube_ps1_update_cache &>/dev/null; then _kube_ps1_update_cache; fi
+    # p10k renders segments in precmd, so rerun the hooks or kubecontext keeps showing the old context
+    local f
+    for f in precmd $precmd_functions; do
+        (( $+functions[$f] )) && $f &>/dev/null
+    done
+    zle reset-prompt
 }
 
-# Only do binding for interactive bash
+# zle only exists in interactive shells
 if [[ $- =~ i ]]; then
     zle -N __fzf_k8s_list__
-    bindkey -M emacs '\er' redraw-current-line
     bindkey -M emacs '^k' __fzf_k8s_list__ # bind to Ctrl-K
 fi
