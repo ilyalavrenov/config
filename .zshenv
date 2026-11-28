@@ -1,0 +1,1 @@
+typeset -gxU path PATH

@@ -130,6 +130,8 @@ setup_symlinks() {
     ".fzf.zsh:.fzf.zsh"
     ".gitignore:.gitignore"
     ".p10k.zsh:.p10k.zsh"
+    ".zprofile:.zprofile"
+    ".zshenv:.zshenv"
     ".zshrc:.zshrc"
     "cursor.keybindings.json:Library/Application Support/Cursor/User/keybindings.json"
     "ghosttyconfig:Library/Application Support/com.mitchellh.ghostty/config"

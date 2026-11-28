@@ -7,7 +7,6 @@ export BREW_PREFIX="/opt/homebrew"
 
 fpath=(${BREW_PREFIX}/share/zsh/functions $fpath)
 export EDITOR="cursor --wait"
-export PATH="${PATH}:${HOME}/go/bin"
 export WORDCHARS=""
 
 export HISTSIZE=100000
